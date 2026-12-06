@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website giới thiệu Nha Trang, Khánh Hòa: địa lý, lịch sử, khí hậu, văn hóa, điểm đến, ẩm thực và kinh nghiệm khám phá thành phố biển.">
+  <meta name="theme-color" content="#087f9b">
+  <title>Nha Trang – Viên ngọc xanh của biển Đông</title>
+
+  <!-- Font chữ lấy từ Google Fonts. Nếu không có Internet, trang vẫn hiển thị bằng font dự phòng. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       1. THIẾT LẬP CHUNG VÀ BẢNG MÀU
+       ========================================================= */
+    :root {
+      --navy: #073b4c;
+      --deep: #052f40;
+      --ocean: #087f9b;
+      --blue: #13a8c7;
+      --cyan: #65d6df;
+      --sand: #f4dfb5;
+      --cream: #fffaf0;
+      --ink: #18343e;
+      --muted: #647b83;
+      --white: #ffffff;
+      --line: rgba(7, 59, 76, .12);
+      --shadow: 0 18px 50px rgba(5, 47, 64, .12);
+      --radius: 22px;
+      --max-width: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body.dark-mode {
+      --cream: #081d27;
+      --white: #102d39;
+      --ink: #e5f3f5;
+      --muted: #a3bbc1;
+      --line: rgba(215, 244, 248, .13);
+      --shadow: 0 18px 50px rgba(0, 0, 0, .25);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 42px)); margin: 0 auto; }
+    .section { padding: 100px 0; position: relative; }
+    .section-heading { max-width: 760px; margin: 0 auto 48px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--ocean); background: rgba(19, 168, 199, .10);
+      border: 1px solid rgba(19, 168, 199, .17);
+      border-radius: 999px; padding: 7px 15px; margin-bottom: 17px;
+      font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .section-heading h2, .content-title {
+      color: var(--navy); font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.2; margin-bottom: 17px;
+    }
+    body.dark-mode .section-heading h2, body.dark-mode .content-title { color: #e7f7fa; }
+    .section-heading p { color: var(--muted); font-size: 1rem; }
+    .text-link { color: var(--ocean); font-weight: 700; border-bottom: 1px solid currentColor; }
+    .text-link:hover { color: var(--blue); }
+    .tag {
+      display: inline-block; padding: 5px 11px; border-radius: 30px;
+      color: var(--ocean); background: rgba(19, 168, 199, .10);
+      font-size: .75rem; font-weight: 700;
+    }
+    .muted { color: var(--muted); }
+
+    /* =========================================================
+       2. THANH ĐIỀU HƯỚNG
+       ========================================================= */
+    .topbar {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      background: rgba(5, 47, 64, .94); backdrop-filter: blur(15px);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, .10);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: white; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 43px; height: 43px; border-radius: 14px;
+      color: var(--navy); background: linear-gradient(135deg, #8be4e7, #f8e3b6);
+      font-size: 1.35rem;
+    }
+    .brand small { display: block; color: #a9d8df; font-size: .63rem; font-weight: 500; letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 21px; list-style: none; }
+    .nav-links a { color: #e8f7f8; font-size: .83rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: #80e3e8; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-btn, .menu-btn {
+      width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.24);
+      border-radius: 12px; background: rgba(255,255,255,.08); color: white;
+      cursor: pointer; display: grid; place-items: center; font-size: 1.05rem;
+    }
+    .icon-btn:hover, .menu-btn:hover { background: rgba(255,255,255,.18); }
+    .menu-btn { display: none; }
+    .progress-bar { height: 3px; width: 0; background: linear-gradient(90deg, #70e0e5, #f4dfb5); }
+
+    /* =========================================================
+       3. KHU VỰC BANNER ĐẦU TRANG
+       ========================================================= */
+    .hero {
+      min-height: 760px; display: flex; align-items: center; position: relative;
+      color: white; isolation: isolate; padding: 150px 0 105px;
+      background: #07536b;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background-image: url("https://lucotravel.com/wp-content/uploads/2024/07/178.jpeg.webp");
+      background-size: cover; background-position: center 55%;
+      transform: scale(1.015);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(3, 34, 48, .88) 0%, rgba(3, 55, 73, .62) 48%, rgba(3, 55, 73, .12) 100%),
+                  linear-gradient(0deg, rgba(3, 34, 48, .35), transparent 55%);
+    }
+    .hero-content { max-width: 760px; }
+    .hero-kicker { color: #a8f1ef; text-transform: uppercase; letter-spacing: .23em; font-size: .82rem; font-weight: 800; margin-bottom: 20px; }
+    .hero h1 { font: 800 clamp(3.2rem, 8vw, 6.7rem)/1.02 "Playfair Display", Georgia, serif; margin-bottom: 26px; text-shadow: 0 7px 25px rgba(0,0,0,.2); }
+    .hero h1 span { color: #a5e9e8; }
+    .hero-lead { color: rgba(255,255,255,.9); font-size: clamp(1rem, 2vw, 1.2rem); max-width: 650px; margin-bottom: 34px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 22px; border-radius: 999px; border: 1px solid transparent;
+      font-size: .9rem; font-weight: 800; cursor: pointer; transition: .25s ease;
+    }
+    .btn-primary { color: var(--navy); background: linear-gradient(135deg, #a5eeee, #f7e3b7); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,.22); }
+    .btn-outline { color: white; border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); }
+    .btn-outline:hover { background: rgba(255,255,255,.18); }
+    .hero-note { margin-top: 38px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.78); font-size: .82rem; }
+    .hero-note::before { content: ""; width: 42px; height: 1px; background: #8de2e3; }
+    .hero-scroll { position: absolute; bottom: 27px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.8); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    /* =========================================================
+       4. THẺ THÔNG TIN NHANH
+       ========================================================= */
+    .facts-section { position: relative; z-index: 2; margin-top: -42px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .fact-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px 22px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 15px;
+    }
+    .fact-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; flex-shrink: 0; background: rgba(19,168,199,.12); font-size: 1.45rem; }
+    .fact-card strong { display: block; color: var(--navy); font-size: 1rem; }
+    body.dark-mode .fact-card strong { color: #e6f5f7; }
+    .fact-card span { color: var(--muted); font-size: .76rem; }
+
+    /* =========================================================
+       5. GIỚI THIỆU TỔNG QUAN
+       ========================================================= */
+    .intro-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 65px; }
+    .intro-image { position: relative; min-height: 510px; }
+    .intro-image img { width: 100%; height: 510px; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
+    .image-caption { position: absolute; right: -18px; bottom: 25px; width: min(280px, 78%); padding: 18px 21px; background: var(--white); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); }
+    .image-caption strong { display: block; color: var(--navy); font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; }
+    body.dark-mode .image-caption strong { color: #e7f7fa; }
+    .image-caption span { color: var(--muted); font-size: .8rem; }
+    .intro-copy .content-title { margin-bottom: 24px; }
+    .intro-copy p { margin-bottom: 15px; color: var(--muted); }
+    .highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 25px; }
+    .highlight-list li { list-style: none; display: flex; gap: 9px; color: var(--ink); font-size: .9rem; font-weight: 600; }
+    .highlight-list li::before { content: "✦"; color: var(--ocean); }
+
+    /* =========================================================
+       6. ĐỊA LÝ VÀ KHÍ HẬU
+       ========================================================= */
+    .geography-section { background: linear-gradient(180deg, rgba(101,214,223,.12), transparent 75%); }
+    .geo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .info-card { background: var(--white); border: 1px solid var(--line); padding: 30px; border-radius: var(--radius); box-shadow: 0 10px 35px rgba(5,47,64,.05); }
+    .info-card .big-icon { font-size: 2rem; margin-bottom: 14px; }
+    .info-card h3 { color: var(--navy); font-size: 1.13rem; margin-bottom: 10px; }
+    body.dark-mode .info-card h3 { color: #e7f7fa; }
+    .info-card p { color: var(--muted); font-size: .91rem; }
+    .climate-strip { margin-top: 24px; border-radius: var(--radius); padding: 27px 30px; color: white; background: linear-gradient(110deg, #07506a, #0d94ab); display: grid; grid-template-columns: 1.2fr 2fr; gap: 25px; align-items: center; }
+    .climate-strip h3 { font: 700 1.65rem "Playfair Display", Georgia, serif; margin-bottom: 5px; }
+    .climate-strip p { color: rgba(255,255,255,.82); font-size: .87rem; }
+    .season-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .season-pill { padding: 10px 14px; border: 1px solid rgba(255,255,255,.27); border-radius: 13px; background: rgba(255,255,255,.10); font-size: .82rem; }
+
+    /* =========================================================
+       7. LỊCH SỬ - DÒNG THỜI GIAN
+       ========================================================= */
+    .history-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: 65px; align-items: start; }
+    .history-visual { position: sticky; top: 110px; }
+    .history-visual img { height: 520px; width: 100%; object-fit: cover; border-radius: 25px; box-shadow: var(--shadow); }
+    .history-visual p { color: var(--muted); font-size: .8rem; margin-top: 12px; }
+    .timeline { position: relative; padding-left: 31px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 7px; bottom: 12px; width: 2px; background: linear-gradient(var(--blue), rgba(19,168,199,.08)); }
+    .timeline-item { position: relative; padding: 0 0 32px 10px; }
+    .timeline-item::before { content: ""; position: absolute; left: -30px; top: 8px; width: 13px; height: 13px; border: 3px solid var(--cream); background: var(--blue); border-radius: 50%; box-shadow: 0 0 0 2px var(--blue); }
+    .timeline-year { color: var(--ocean); font-size: .84rem; font-weight: 800; letter-spacing: .08em; }
+    .timeline-item h3 { color: var(--navy); margin: 4px 0 7px; font-size: 1.08rem; }
+    body.dark-mode .timeline-item h3 { color: #e7f7fa; }
+    .timeline-item p { color: var(--muted); font-size: .9rem; }
+    .admin-note { background: rgba(244,223,181,.25); border: 1px solid rgba(190,143,67,.25); border-radius: 16px; padding: 17px 19px; margin-top: 8px; color: var(--muted); font-size: .85rem; }
+    body.dark-mode .admin-note { background: rgba(244,223,181,.07); }
+
+    /* =========================================================
+       8. VĂN HÓA VÀ CON NGƯỜI
+       ========================================================= */
+    .culture-section { background: var(--navy); color: white; overflow: hidden; }
+    .culture-section .section-heading h2 { color: white; }
+    .culture-section .section-heading p { color: rgba(255,255,255,.7); }
+    .culture-section .eyebrow { background: rgba(255,255,255,.1); color: #9ae9e9; border-color: rgba(255,255,255,.16); }
+    .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .culture-card { padding: 30px; border: 1px solid rgba(255,255,255,.15); border-radius: 21px; background: rgba(255,255,255,.06); transition: .25s; }
+    .culture-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.1); }
+    .culture-card .big-icon { font-size: 2rem; margin-bottom: 12px; }
+    .culture-card h3 { margin-bottom: 10px; font-size: 1.1rem; color: #a8eff0; }
+    .culture-card p { color: rgba(255,255,255,.76); font-size: .88rem; }
+
+    /* =========================================================
+       9. ĐỊA ĐIỂM THAM QUAN
+       ========================================================= */
+    .places-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+    .place-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 21px; box-shadow: 0 12px 35px rgba(5,47,64,.06); transition: transform .28s, box-shadow .28s; }
+    .place-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .place-image { height: 225px; overflow: hidden; background: linear-gradient(135deg, #0d7892, #b4e8df); }
+    .place-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .place-card:hover .place-image img { transform: scale(1.06); }
+    .place-content { padding: 23px; }
+    .place-content h3 { color: var(--navy); font: 700 1.28rem "Playfair Display", Georgia, serif; margin: 10px 0; }
+    body.dark-mode .place-content h3 { color: #e7f7fa; }
+    .place-content p { color: var(--muted); font-size: .87rem; }
+    .place-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+
+    /* =========================================================
+       10. ẨM THỰC
+       ========================================================= */
+    .food-section { background: linear-gradient(180deg, rgba(244,223,181,.20), transparent 75%); }
+    .food-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .food-photo img { height: 500px; width: 100%; object-fit: cover; border-radius: 26px; box-shadow: var(--shadow); }
+    .food-list { display: grid; gap: 13px; }
+    .food-item { display: grid; grid-template-columns: 55px 1fr; gap: 15px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .food-emoji { height: 52px; width: 52px; display: grid; place-items: center; border-radius: 15px; background: rgba(244,223,181,.38); font-size: 1.6rem; }
+    .food-item h3 { color: var(--navy); font-size: .98rem; margin: 1px 0 4px; }
+    body.dark-mode .food-item h3 { color: #e7f7fa; }
+    .food-item p { color: var(--muted); font-size: .81rem; line-height: 1.6; }
+
+    /* =========================================================
+       11. KINH TẾ VÀ PHÁT TRIỂN
+       ========================================================= */
+    .economy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .economy-card { padding: 25px 21px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; }
+    .economy-card .big-icon { font-size: 1.8rem; margin-bottom: 9px; }
+    .economy-card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 8px; }
+    body.dark-mode .economy-card h3 { color: #e7f7fa; }
+    .economy-card p { color: var(--muted); font-size: .83rem; }
+    .development-note { padding: 28px 30px; border-radius: 20px; margin-top: 22px; background: linear-gradient(110deg, rgba(19,168,199,.11), rgba(244,223,181,.23)); border: 1px solid var(--line); }
+    .development-note h3 { color: var(--navy); margin-bottom: 8px; }
+    body.dark-mode .development-note h3 { color: #e7f7fa; }
+    .development-note p { color: var(--muted); font-size: .9rem; }
+
+    /* =========================================================
+       12. LỄ HỘI VÀ HOẠT ĐỘNG
+       ========================================================= */
+    .festival-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .festival-card { display: flex; gap: 18px; padding: 25px; border-radius: 19px; background: var(--white); border: 1px solid var(--line); }
+    .festival-icon { flex: 0 0 58px; height: 58px; display: grid; place-items: center; background: rgba(19,168,199,.1); border-radius: 17px; font-size: 1.8rem; }
+    .festival-card h3 { color: var(--navy); font-size: 1.03rem; margin-bottom: 6px; }
+    body.dark-mode .festival-card h3 { color: #e7f7fa; }
+    .festival-card p { color: var(--muted); font-size: .84rem; }
+
+    /* =========================================================
+       13. GIAO THÔNG VÀ KINH NGHIỆM
+       ========================================================= */
+    .transport-section { background: var(--navy); color: white; }
+    .transport-section .section-heading h2 { color: white; }
+    .transport-section .section-heading p { color: rgba(255,255,255,.7); }
+    .transport-section .eyebrow { background: rgba(255,255,255,.1); color: #a8eff0; border-color: rgba(255,255,255,.16); }
+    .transport-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .transport-card { padding: 26px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); border-radius: 20px; }
+    .transport-card .big-icon { font-size: 1.9rem; margin-bottom: 12px; }
+    .transport-card h3 { color: #a8eff0; font-size: 1.05rem; margin-bottom: 8px; }
+    .transport-card p { color: rgba(255,255,255,.75); font-size: .86rem; }
+    .travel-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; margin-top: 24px; }
+    .tip { padding: 20px 22px; color: var(--ink); background: var(--white); border-radius: 16px; }
+    .tip strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    body.dark-mode .tip strong { color: #e7f7fa; }
+    .tip p { color: var(--muted); font-size: .82rem; }
+
+    /* =========================================================
+       14. LỊCH TRÌNH GỢI Ý
+       ========================================================= */
+    .itinerary { max-width: 900px; margin: 0 auto; }
+    .day-card { display: grid; grid-template-columns: 110px 1fr; gap: 23px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .day-number { min-height: 92px; display: grid; place-items: center; color: white; text-align: center; border-radius: 17px; background: linear-gradient(145deg, var(--ocean), var(--blue)); }
+    .day-number strong { display: block; font: 700 1.65rem "Playfair Display", Georgia, serif; line-height: 1.2; }
+    .day-number span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+    .day-content h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 6px; }
+    body.dark-mode .day-content h3 { color: #e7f7fa; }
+    .day-content p { color: var(--muted); font-size: .89rem; }
+
+    /* =========================================================
+       15. BẢO VỆ MÔI TRƯỜNG VÀ CÂU HỎI THƯỜNG GẶP
+       ========================================================= */
+    .green-box { padding: 36px; border-radius: 23px; color: white; background: linear-gradient(110deg, #087f73, #0b9d9a); display: grid; grid-template-columns: .8fr 1.2fr; gap: 25px; align-items: center; }
+    .green-box h2 { font: 700 2rem/1.2 "Playfair Display", Georgia, serif; }
+    .green-box p { color: rgba(255,255,255,.83); font-size: .9rem; }
+    .green-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 15px; }
+    .green-checks span { font-size: .84rem; color: rgba(255,255,255,.92); }
+    .green-checks span::before { content: "✓ "; color: #c4ffdf; font-weight: 900; }
+    .faq-list { max-width: 850px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 15px; text-align: left; padding: 19px 22px; background: transparent; border: 0; color: var(--navy); cursor: pointer; font-weight: 700; }
+    body.dark-mode .faq-question { color: #e7f7fa; }
+    .faq-question span:last-child { font-size: 1.25rem; color: var(--ocean); transition: transform .2s; }
+    .faq-answer { display: none; padding: 0 22px 20px; color: var(--muted); font-size: .88rem; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    /* =========================================================
+       16. CHÂN TRANG
+       ========================================================= */
+    footer { padding: 65px 0 25px; color: rgba(255,255,255,.8); background: #042b39; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr .8fr .9fr; gap: 50px; padding-bottom: 35px; }
+    .footer-brand { color: white; font: 700 1.65rem "Playfair Display", Georgia, serif; margin-bottom: 12px; }
+    .footer-col p { color: rgba(255,255,255,.65); font-size: .84rem; }
+    .footer-col h3 { color: #9ce6e8; font-size: .9rem; margin-bottom: 13px; }
+    .footer-col ul { list-style: none; display: grid; gap: 7px; }
+    .footer-col li, .footer-col a { color: rgba(255,255,255,.72); font-size: .82rem; }
+    .footer-col a:hover { color: white; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.13); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: rgba(255,255,255,.52); font-size: .74rem; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 900; width: 47px; height: 47px; border: 0; border-radius: 15px; color: var(--navy); background: linear-gradient(135deg, #a5eeee, #f7e3b7); box-shadow: var(--shadow); cursor: pointer; font-size: 1.2rem; opacity: 0; visibility: hidden; transform: translateY(10px); transition: .25s; }
+    .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .source-note { max-width: 880px; margin: 20px auto 0; color: rgba(255,255,255,.52); font-size: .72rem; line-height: 1.7; }
+
+    /* =========================================================
+       17. THIẾT KẾ RESPONSIVE CHO ĐIỆN THOẠI / TABLET
+       ========================================================= */
+    @media (max-width: 1050px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .75rem; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .economy-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .section { padding: 75px 0; }
+      .menu-btn { display: grid; }
+      .nav-links {
+        position: absolute; top: 76px; left: 0; right: 0; display: none;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 10px 21px 18px;
+        background: rgba(5,47,64,.98); border-top: 1px solid rgba(255,255,255,.1);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 11px 6px; font-size: .9rem; }
+      .intro-grid, .history-layout, .food-layout { grid-template-columns: 1fr; gap: 35px; }
+      .intro-image img { height: 390px; }
+      .history-visual { position: static; }
+      .history-visual img { height: 370px; }
+      .geo-grid, .culture-grid, .places-grid, .transport-grid { grid-template-columns: repeat(2, 1fr); }
+      .climate-strip, .green-box { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-col:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, var(--max-width)); }
+      .nav-wrap { min-height: 68px; }
+      .nav-links { top: 68px; }
+      .brand { font-size: .9rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: 700px; padding-top: 125px; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+      .hero::after { background: linear-gradient(90deg, rgba(3,34,48,.88), rgba(3,55,73,.42)), linear-gradient(0deg, rgba(3,34,48,.45), transparent); }
+      .hero-buttons .btn { width: 100%; }
+      .facts-grid, .geo-grid, .culture-grid, .places-grid, .economy-grid, .festival-grid, .transport-grid, .travel-tips { grid-template-columns: 1fr; }
+      .fact-card { padding: 18px; }
+      .intro-image { min-height: auto; }
+      .intro-image img { height: 310px; }
+      .image-caption { right: 10px; bottom: 12px; }
+      .highlight-list { grid-template-columns: 1fr; }
+      .climate-strip { padding: 24px; }
+      .season-pills { display: grid; }
+      .day-card { grid-template-columns: 78px 1fr; gap: 15px; }
+      .day-number { min-height: 80px; }
+      .green-box { padding: 26px; }
+      .green-checks { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-col:first-child { grid-column: auto; }
+      .copyright { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- THANH TIẾN ĐỘ CUỘN TRANG -->
+  <div class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#trang-chu" aria-label="Về đầu trang">
+        <span class="brand-mark">🌊</span>
+        <span>NHATRANG<small>KHÁNH HÒA · VIỆT NAM</small></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tong-quan">Tổng quan</a></li>
+        <li><a href="#dia-ly">Địa lý</a></li>
+        <li><a href="#lich-su">Lịch sử</a></li>
+        <li><a href="#van-hoa">Văn hóa</a></li>
+        <li><a href="#dia-diem">Điểm đến</a></li>
+        <li><a href="#am-thuc">Ẩm thực</a></li>
+        <li><a href="#kinh-te">Kinh tế</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện">☾</button>
+        <button class="menu-btn" id="menuBtn" title="Mở menu" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main>
+    <!-- =======================================================
+         BANNER ĐẦU TRANG
+         ======================================================= -->
+    <header class="hero" id="trang-chu">
+      <div class="container">
+        <div class="hero-content reveal show">
+          <div class="hero-kicker">Chào mừng đến với miền duyên hải Nam Trung Bộ</div>
+          <h1>NHA TRANG<br><span>Biển xanh vẫy gọi</span></h1>
+          <p class="hero-lead">
+            Nơi dải cát vàng ôm lấy làn nước trong xanh, nơi những hòn đảo nối tiếp chân trời
+            và những dấu tích văn hóa lâu đời cùng tồn tại trong nhịp sống của một vùng đất ven biển.
+            Nha Trang là điểm hẹn của thiên nhiên, lịch sử và lòng hiếu khách miền Trung.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#tong-quan">Khám phá Nha Trang <span>→</span></a>
+            <a class="btn btn-outline" href="#dia-diem">Các địa điểm nổi bật</a>
+          </div>
+          <div class="hero-note">Một góc nhìn về vùng đất biển Khánh Hòa</div>
+        </div>
+      </div>
+      <div class="hero-scroll">Cuộn xuống để khám phá ↓</div>
+    </header>
+
+    <!-- THÔNG TIN KHÁI QUÁT -->
+    <section class="facts-section" aria-label="Thông tin nhanh">
+      <div class="container facts-grid">
+        <article class="fact-card reveal">
+          <div class="fact-icon">📍</div>
+          <div><strong>Khánh Hòa</strong><span>Vùng duyên hải Nam Trung Bộ</span></div>
+        </article>
+        <article class="fact-card reveal">
+          <div class="fact-icon">🏝️</div>
+          <div><strong>Vịnh và đảo</strong><span>Cảnh quan biển đặc trưng</span></div>
+        </article>
+        <article class="fact-card reveal">
+          <div class="fact-icon">☀️</div>
+          <div><strong>Khí hậu ấm áp</strong><span>Nắng nhiều, mùa mưa tập trung</span></div>
+        </article>
+        <article class="fact-card reveal">
+          <div class="fact-icon">🛶</div>
+          <div><strong>Văn hóa biển</strong><span>Làng chài, lễ hội và ẩm thực</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TỔNG QUAN
+         ======================================================= -->
+    <section class="section" id="tong-quan">
+      <div class="container intro-grid">
+        <div class="intro-image reveal">
+          <img src="https://www.lvtravel.vn/uploads/content/2025/03-2025/7288084cb9a3c5ea108bc166aec3d5d5.png" alt="Bãi biển Nha Trang với bờ cát dài, hàng dừa và các công trình ven biển" loading="lazy">
+          <div class="image-caption">
+            <strong>Vẻ đẹp của phố biển</strong>
+            <span>Sự hòa quyện giữa biển trời, đô thị và đời sống địa phương</span>
+          </div>
+        </div>
+        <div class="intro-copy reveal">
+          <span class="eyebrow">01 · Giới thiệu chung</span>
+          <h2 class="content-title">Nha Trang – vẻ đẹp dịu dàng của miền biển Việt Nam</h2>
+          <p>
+            Nha Trang nằm bên bờ biển Đông, thuộc tỉnh Khánh Hòa, ở khu vực duyên hải Nam Trung Bộ.
+            Nhắc đến Nha Trang, nhiều người thường nghĩ ngay đến bãi biển trải dài, vịnh biển xanh,
+            những hòn đảo ngoài khơi, các khu nghỉ dưỡng và nhịp sống gắn bó mật thiết với đại dương.
+          </p>
+          <p>
+            Không chỉ có cảnh quan thiên nhiên, vùng đất này còn sở hữu chiều sâu lịch sử và văn hóa.
+            Dấu ấn Chăm Pa hiện diện qua quần thể Tháp Bà Pô Nagar; đời sống tín ngưỡng, nghề biển,
+            nghề đánh bắt hải sản và các món ăn địa phương góp phần tạo nên bản sắc riêng.
+          </p>
+          <p>
+            Trong quá trình phát triển, Nha Trang trở thành một trung tâm du lịch, dịch vụ, thương mại,
+            giáo dục và nghiên cứu biển quan trọng của khu vực. Thành phố vừa có không gian đô thị hiện đại,
+            vừa còn lưu giữ những khu dân cư ven sông, làng chài và sinh hoạt cộng đồng truyền thống.
+          </p>
+          <ul class="highlight-list">
+            <li>Du lịch biển và nghỉ dưỡng</li>
+            <li>Di sản văn hóa Chăm Pa</li>
+            <li>Ẩm thực hải sản phong phú</li>
+            <li>Nghiên cứu khoa học biển</li>
+            <li>Đời sống làng chài ven biển</li>
+            <li>Cửa ngõ kết nối vùng Nam Trung Bộ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ĐỊA LÝ VÀ KHÍ HẬU
+         ======================================================= -->
+    <section class="section geography-section" id="dia-ly">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">02 · Điều kiện tự nhiên</span>
+          <h2>Vị trí địa lý và khí hậu</h2>
+          <p>
+            Địa hình ven biển, các đảo ngoài khơi và điều kiện khí hậu tạo nên lợi thế nổi bật
+            cho cảnh quan, đời sống dân cư cũng như hoạt động kinh tế của Nha Trang.
+          </p>
+        </div>
+
+        <div class="geo-grid">
+          <article class="info-card reveal">
+            <div class="big-icon">🧭</div>
+            <h3>Vị trí địa lý</h3>
+            <p>
+              Nha Trang nằm ở khu vực trung tâm dải ven biển Khánh Hòa, hướng ra Biển Đông.
+              Không gian đô thị gắn với bờ biển, cửa sông Cái và hệ thống đảo trong vịnh.
+              Vị trí này giúp khu vực thuận lợi kết nối bằng đường bộ, đường sắt, đường hàng không
+              và đường biển với nhiều địa phương trong nước.
+            </p>
+          </article>
+          <article class="info-card reveal">
+            <div class="big-icon">🌴</div>
+            <h3>Địa hình và cảnh quan</h3>
+            <p>
+              Cảnh quan gồm bãi cát ven bờ, vùng biển, đảo, đồi núi và các dải đồng bằng hẹp.
+              Vịnh Nha Trang được bao quanh bởi nhiều đảo lớn nhỏ, trong đó Hòn Tre là đảo nổi bật.
+              Sự đan xen giữa biển, núi và đô thị tạo nên tầm nhìn rộng mở, giàu giá trị du lịch.
+            </p>
+          </article>
+          <article class="info-card reveal">
+            <div class="big-icon">🌤️</div>
+            <h3>Khí hậu</h3>
+            <p>
+              Nha Trang có đặc trưng khí hậu nhiệt đới ven biển, nền nhiệt nhìn chung ấm áp.
+              Mùa khô thường kéo dài từ đầu năm đến khoảng tháng 8; mùa mưa tập trung chủ yếu
+              từ khoảng tháng 9 đến tháng 12. Thời tiết thực tế mỗi năm có thể thay đổi.
+            </p>
+          </article>
+        </div>
+
+        <div class="climate-strip reveal">
+          <div>
+            <h3>Hai mùa tương đối rõ</h3>
+            <p>Thời điểm đi biển, tham quan đảo nên được lựa chọn dựa trên dự báo thời tiết và tình hình biển thực tế.</p>
+          </div>
+          <div class="season-pills">
+            <div class="season-pill">☀️ <strong>Mùa khô:</strong> khoảng tháng 1 – tháng 8</div>
+            <div class="season-pill">🌧️ <strong>Mùa mưa:</strong> khoảng tháng 9 – tháng 12</div>
+            <div class="season-pill">🌊 <strong>Lưu ý:</strong> theo dõi gió, sóng và cảnh báo khi đi đảo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         LỊCH SỬ
+         ======================================================= -->
+    <section class="section" id="lich-su">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">03 · Dòng chảy thời gian</span>
+          <h2>Hành trình hình thành và phát triển</h2>
+          <p>
+            Từ vùng cư trú ven biển và dấu ấn văn minh Chăm Pa, Nha Trang từng bước phát triển
+            thành một đô thị quan trọng của Khánh Hòa.
+          </p>
+        </div>
+
+        <div class="history-layout">
+          <div class="history-visual reveal">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_27.jpg/3840px-04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_27.jpg" alt="Những ngọn tháp gạch cổ trong quần thể Tháp Bà Pô Nagar" loading="lazy">
+            <p>Tháp Bà Pô Nagar là một dấu tích tiêu biểu thể hiện chiều sâu lịch sử và văn hóa của vùng đất Nha Trang.</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-year">TRƯỚC THẾ KỶ XVII</div>
+              <h3>Dấu ấn văn hóa Chăm Pa</h3>
+              <p>
+                Khu vực Nha Trang từng thuộc không gian văn hóa Chăm Pa. Cư dân nơi đây để lại
+                những công trình kiến trúc, tín ngưỡng và dấu tích văn hóa, tiêu biểu là quần thể
+                đền tháp Pô Nagar được xây dựng, tu bổ qua nhiều thế kỷ.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">NĂM 1653</div>
+              <h3>Vùng đất bước vào lịch sử hành chính Đại Việt</h3>
+              <p>
+                Quá trình mở rộng về phương Nam của các chúa Nguyễn đưa vùng đất Khánh Hòa ngày nay
+                vào hệ thống hành chính Đại Việt. Khu vực Nha Trang dần gắn với các đơn vị hành chính
+                của phủ Diên Khánh trong những giai đoạn lịch sử tiếp theo.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">NĂM 1924</div>
+              <h3>Hình thành thị trấn Nha Trang</h3>
+              <p>
+                Nha Trang được thành lập thị trấn trong thời kỳ Pháp thuộc. Những khu dân cư cổ như
+                Xương Huân, Phương Câu, Vạn Thạnh và Phương Sài là các địa danh gắn với quá trình
+                hình thành khu đô thị ban đầu.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">NĂM 1944</div>
+              <h3>Được nâng lên thành thị xã</h3>
+              <p>
+                Đến năm 1944, Nha Trang được nâng cấp từ thị trấn lên thị xã, cho thấy vai trò
+                ngày càng lớn của khu vực trong mạng lưới đô thị ven biển miền Trung.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">NGÀY 30/03/1977</div>
+              <h3>Trở thành thành phố</h3>
+              <p>
+                Năm 1977, thị xã Nha Trang được nâng lên thành thành phố trực thuộc tỉnh Phú Khánh
+                khi đó. Đây là dấu mốc quan trọng trong quá trình phát triển đô thị của địa phương.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">NĂM 1989</div>
+              <h3>Trung tâm tỉnh Khánh Hòa</h3>
+              <p>
+                Sau khi tỉnh Khánh Hòa được tái lập năm 1989, Nha Trang tiếp tục giữ vai trò
+                trung tâm hành chính, kinh tế, văn hóa và du lịch của tỉnh.
+              </p>
+            </article>
+            <article class="timeline-item reveal">
+              <div class="timeline-year">TỪ NGÀY 01/07/2025</div>
+              <h3>Thay đổi đơn vị hành chính</h3>
+              <p>
+                Theo việc sắp xếp đơn vị hành chính năm 2025, cấp huyện kết thúc hoạt động và
+                khu vực thành phố Nha Trang trước đây được tổ chức lại thành các phường mới,
+                gồm phường Nha Trang, Bắc Nha Trang, Tây Nha Trang và Nam Nha Trang.
+              </p>
+            </article>
+            <div class="admin-note">
+              <strong>Ghi chú:</strong> Website sử dụng tên gọi “Nha Trang” theo cách gọi địa lý,
+              văn hóa và du lịch quen thuộc. Khi ghi địa chỉ hành chính chính thức trong văn bản,
+              cần dùng đơn vị phường hiện hành tương ứng với địa điểm cụ thể.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         VĂN HÓA VÀ CON NGƯỜI
+         ======================================================= -->
+    <section class="section culture-section" id="van-hoa">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">04 · Bản sắc địa phương</span>
+          <h2>Văn hóa, con người và đời sống phố biển</h2>
+          <p>
+            Bản sắc Nha Trang được tạo nên bởi sự giao thoa giữa văn hóa Chăm, văn hóa Việt,
+            tín ngưỡng dân gian và nếp sống của cộng đồng cư dân miền biển.
+          </p>
+        </div>
+        <div class="culture-grid">
+          <article class="culture-card reveal">
+            <div class="big-icon">🏛️</div>
+            <h3>Dấu ấn Chăm Pa</h3>
+            <p>
+              Kiến trúc gạch, nghệ thuật điêu khắc và tín ngưỡng thờ nữ thần Pô Nagar là những
+              minh chứng quan trọng cho lịch sử lâu đời. Di sản này vẫn hiện diện trong đời sống
+              văn hóa và hoạt động lễ hội của cộng đồng.
+            </p>
+          </article>
+          <article class="culture-card reveal">
+            <div class="big-icon">🐟</div>
+            <h3>Văn hóa làng biển</h3>
+            <p>
+              Nghề đánh bắt, nuôi trồng và chế biến hải sản gắn bó với nhiều thế hệ cư dân.
+              Những chuyến thuyền ra khơi, chợ cá buổi sớm và lễ hội cầu ngư phản ánh sự gắn kết
+              giữa con người với biển cả.
+            </p>
+          </article>
+          <article class="culture-card reveal">
+            <div class="big-icon">🤝</div>
+            <h3>Con người thân thiện</h3>
+            <p>
+              Nhịp sống nơi đây có sự kết hợp giữa nét bình dị của cộng đồng ven biển và sự năng động
+              của một trung tâm du lịch. Sự cởi mở, hiếu khách là hình ảnh thường được nhắc đến
+              khi nói về con người vùng biển Khánh Hòa.
+            </p>
+          </article>
+          <article class="culture-card reveal">
+            <div class="big-icon">🪵</div>
+            <h3>Trầm hương và yến sào</h3>
+            <p>
+              Trầm hương và yến sào là những sản vật nổi tiếng gắn với hình ảnh Khánh Hòa.
+              Chúng không chỉ có giá trị kinh tế mà còn góp phần tạo nên dấu ấn văn hóa,
+              nghề truyền thống và thương hiệu địa phương.
+            </p>
+          </article>
+          <article class="culture-card reveal">
+            <div class="big-icon">🎭</div>
+            <h3>Nghệ thuật và lễ hội</h3>
+            <p>
+              Sinh hoạt văn hóa dân gian, hát bả trạo trong lễ cầu ngư, các nghi lễ tín ngưỡng
+              và sự kiện văn hóa biển tạo nên không gian sinh hoạt cộng đồng phong phú.
+            </p>
+          </article>
+          <article class="culture-card reveal">
+            <div class="big-icon">🔬</div>
+            <h3>Tri thức về đại dương</h3>
+            <p>
+              Nha Trang còn gắn với hoạt động nghiên cứu hải dương học. Đây là nơi có những cơ sở
+              nghiên cứu, trưng bày và giáo dục khoa học biển, góp phần nâng cao hiểu biết về hệ sinh thái
+              và tài nguyên đại dương.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CÁC ĐỊA ĐIỂM NỔI BẬT
+         ======================================================= -->
+    <section class="section" id="dia-diem">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">05 · Khám phá danh thắng</span>
+          <h2>Những địa điểm không nên bỏ lỡ</h2>
+          <p>
+            Mỗi địa điểm mang một sắc thái riêng: có nơi dành cho nghỉ dưỡng, có nơi lưu giữ di sản,
+            có nơi giúp tìm hiểu hệ sinh thái biển và nhịp sống địa phương.
+          </p>
+        </div>
+
+        <div class="places-grid">
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://lucotravel.com/wp-content/uploads/2024/07/178.jpeg.webp" alt="Toàn cảnh bãi biển Nha Trang và đường bờ biển" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Biểu tượng phố biển</span>
+              <h3>Bãi biển Nha Trang</h3>
+              <p>
+                Dải bãi cát ven đường Trần Phú là hình ảnh quen thuộc của Nha Trang.
+                Nơi đây thích hợp để tản bộ, ngắm bình minh, thư giãn bên bờ biển và tham gia
+                các hoạt động thể thao nước khi điều kiện thời tiết cho phép.
+              </p>
+              <div class="place-meta"><span>🏖️ Bãi tắm · Dạo biển</span><span>Trung tâm</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_27.jpg/3840px-04052023_Ponagar_Hindu_temples_complex%2C_Nha_Trang_Vietnam_-_27.jpg" alt="Quần thể tháp gạch Chăm tại Tháp Bà Pô Nagar" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Di sản văn hóa</span>
+              <h3>Tháp Bà Pô Nagar</h3>
+              <p>
+                Quần thể đền tháp Chăm Pa nằm trên đồi Cù Lao bên cửa sông Cái.
+                Công trình nổi bật với kỹ thuật xây gạch, nghệ thuật trang trí và tín ngưỡng
+                thờ nữ thần Pô Nagar – Mẹ Xứ Sở trong văn hóa Chăm.
+              </p>
+              <div class="place-meta"><span>🏛️ Di tích · Kiến trúc</span><span>Phía Bắc</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://www.pelago.com/img/products/VN-Vietnam/nha-trang-half-day-tour-to-po-nagar-and-long-son-pagoda/5980e6bb-120f-42e7-b1e6-849b107d037c_nha-trang-half-day-tour-to-po-nagar-and-long-son-pagoda-xlarge.webp" alt="Tượng Phật trắng tại chùa Long Sơn" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Không gian tâm linh</span>
+              <h3>Chùa Long Sơn</h3>
+              <p>
+                Ngôi chùa nổi tiếng với tượng Kim Thân Phật Tổ màu trắng trên núi Trại Thủy.
+                Đây là điểm tham quan tâm linh, đồng thời là nơi có thể quan sát một phần
+                cảnh quan đô thị Nha Trang từ vị trí cao.
+              </p>
+              <div class="place-meta"><span>🙏 Tôn giáo · Ngắm cảnh</span><span>Trung tâm</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://wanderon-images.gumlet.io/blogs/new/2024/04/hon-mun-marine.jpg" alt="Đảo Hòn Mun nhìn từ trên cao với làn nước xanh" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Thiên nhiên biển</span>
+              <h3>Hòn Mun</h3>
+              <p>
+                Hòn Mun được biết đến với cảnh quan biển đảo và hệ sinh thái rạn san hô.
+                Khu vực này có giá trị quan trọng đối với bảo tồn đa dạng sinh học biển.
+                Hoạt động tham quan cần tuân thủ hướng dẫn bảo vệ môi trường và quy định quản lý.
+              </p>
+              <div class="place-meta"><span>🐠 Sinh thái · Biển đảo</span><span>Ngoài khơi</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://seayoutravel.vn/wp-content/uploads/2025/11/tham-quan-vien-hai-duong-hoc-nha-trang.webp" alt="Bể trưng bày sinh vật biển tại Viện Hải dương học" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Khoa học và giáo dục</span>
+              <h3>Viện Hải dương học</h3>
+              <p>
+                Đây là địa điểm phù hợp để tìm hiểu thế giới sinh vật biển, mẫu vật, môi trường
+                đại dương và công tác nghiên cứu biển. Các khu trưng bày giúp chuyến tham quan
+                trở nên bổ ích với học sinh và gia đình.
+              </p>
+              <div class="place-meta"><span>🔬 Khoa học · Bảo tàng</span><span>Phía Nam</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://bizweb.dktcdn.net/100/514/026/files/du-lich-thang-10-dep-nhat-11.jpg?v=1762849688362" alt="Bờ biển Nha Trang với công trình biểu tượng ven bờ" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Không gian công cộng</span>
+              <h3>Tháp Trầm Hương</h3>
+              <p>
+                Công trình nằm tại khu vực quảng trường ven biển, có hình dáng gợi liên tưởng
+                đến đóa hoa và là điểm nhận diện quen thuộc trên đường Trần Phú.
+                Đây cũng là không gian sinh hoạt, dạo chơi và chụp ảnh của người dân, du khách.
+              </p>
+              <div class="place-meta"><span>📷 Kiến trúc · Check-in</span><span>Ven biển</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://statics.vinpearl.com/is-nha-trang-worth-visiting-05_1706247906.jpg" alt="Đảo Hòn Tre với khu nghỉ dưỡng ven biển nhìn từ trên cao" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Nghỉ dưỡng và vui chơi</span>
+              <h3>Hòn Tre</h3>
+              <p>
+                Là hòn đảo lớn nổi bật trong vịnh Nha Trang, Hòn Tre có cảnh quan núi đảo,
+                bãi biển và các khu nghỉ dưỡng. Khu vực này còn gắn với tổ hợp vui chơi,
+                giải trí và dịch vụ du lịch quy mô lớn.
+              </p>
+              <div class="place-meta"><span>🏝️ Nghỉ dưỡng · Giải trí</span><span>Trong vịnh</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://vietnamtravel.com/images/2020/08/Stone-Cathedral-in-nha-trang-1418x1536.jpg" alt="Nhà thờ Núi Nha Trang với mặt tiền đá và tháp chuông kiểu Gothic" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Góc nhìn văn hóa</span>
+              <h3>Nhà thờ Núi</h3>
+              <p>
+                Nhà thờ Chánh tòa Kitô Vua, thường được gọi là Nhà thờ Núi, là công trình kiến trúc
+                tôn giáo nổi bật ở khu vực trung tâm. Công trình mang phong cách kiến trúc Gothic
+                với hình khối đá và tháp chuông đặc trưng.
+              </p>
+              <div class="place-meta"><span>⛪ Kiến trúc · Tôn giáo</span><span>Trung tâm</span></div>
+            </div>
+          </article>
+
+          <article class="place-card reveal">
+            <div class="place-image"><img src="https://www.lvtravel.vn/uploads/content/2025/03-2025/7288084cb9a3c5ea108bc166aec3d5d5.png" alt="Bờ biển và không gian đô thị Nha Trang" loading="lazy"></div>
+            <div class="place-content">
+              <span class="tag">Nhịp sống địa phương</span>
+              <h3>Chợ Đầm</h3>
+              <p>
+                Chợ Đầm là một trong những khu chợ truyền thống nổi tiếng của Nha Trang.
+                Du khách có thể tìm thấy thực phẩm, hải sản khô, đặc sản địa phương,
+                quà lưu niệm và quan sát nhịp mua bán thường ngày.
+              </p>
+              <div class="place-meta"><span>🛍️ Mua sắm · Đặc sản</span><span>Khu dân cư</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ẨM THỰC
+         ======================================================= -->
+    <section class="section food-section" id="am-thuc">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">06 · Hương vị miền biển</span>
+          <h2>Ẩm thực Nha Trang có gì hấp dẫn?</h2>
+          <p>
+            Ẩm thực địa phương tận dụng nguồn hải sản phong phú, kết hợp rau sống, nước chấm
+            và cách chế biến đậm đà, tạo nên những món ăn gần gũi nhưng khó quên.
+          </p>
+        </div>
+        <div class="food-layout">
+          <div class="food-photo reveal">
+            <img src="https://static.vinwonders.com/production/quan-an-nha-trang-9.jpeg" alt="Mâm món ăn Việt Nam với thịt nướng, bún, rau sống và nước chấm" loading="lazy">
+          </div>
+          <div class="food-list">
+            <article class="food-item reveal">
+              <div class="food-emoji">🍜</div>
+              <div><h3>Bún chả cá</h3><p>Món bún với nước dùng thanh, chả cá hấp hoặc chiên, thường ăn kèm rau sống và gia vị. Chả cá là nguyên liệu quen thuộc trong ẩm thực vùng biển.</p></div>
+            </article>
+            <article class="food-item reveal">
+              <div class="food-emoji">🪼</div>
+              <div><h3>Bún sứa</h3><p>Món ăn nổi bật với sứa giòn, nước dùng trong và vị ngọt từ cá. Khi thưởng thức thường có thêm rau, hành và ớt tùy khẩu vị.</p></div>
+            </article>
+            <article class="food-item reveal">
+              <div class="food-emoji">🥢</div>
+              <div><h3>Nem nướng</h3><p>Nem được nướng trên than, ăn cùng bánh tráng, rau sống, đồ chua và nước chấm sánh. Đây là món ăn được nhiều du khách tìm thử khi đến Khánh Hòa.</p></div>
+            </article>
+            <article class="food-item reveal">
+              <div class="food-emoji">🥞</div>
+              <div><h3>Bánh căn, bánh xèo mực</h3><p>Các món bánh nóng giòn, thường dùng nguyên liệu hải sản như tôm, mực, ăn kèm rau sống và nước chấm pha theo khẩu vị địa phương.</p></div>
+            </article>
+            <article class="food-item reveal">
+              <div class="food-emoji">🦐</div>
+              <div><h3>Hải sản tươi sống</h3><p>Tôm, cua, ghẹ, cá, ốc và mực được chế biến theo nhiều cách như hấp, nướng, rang, xào. Nên hỏi rõ giá và trọng lượng trước khi gọi món.</p></div>
+            </article>
+            <article class="food-item reveal">
+              <div class="food-emoji">🍡</div>
+              <div><h3>Đặc sản và món ăn vặt</h3><p>Bánh xoài, chả cá, khô hải sản, bánh ướt và các món chè là những lựa chọn thường gặp tại chợ, cửa hàng đặc sản và quán ăn địa phương.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         KINH TẾ
+         ======================================================= -->
+    <section class="section" id="kinh-te">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">07 · Động lực phát triển</span>
+          <h2>Kinh tế và vai trò của Nha Trang</h2>
+          <p>
+            Lợi thế biển, vị trí kết nối và chất lượng cảnh quan giúp Nha Trang phát triển đa dạng
+            các ngành kinh tế, trong đó du lịch và dịch vụ giữ vai trò nổi bật.
+          </p>
+        </div>
+        <div class="economy-grid">
+          <article class="economy-card reveal">
+            <div class="big-icon">🏨</div>
+            <h3>Du lịch – dịch vụ</h3>
+            <p>Hệ thống lưu trú, nhà hàng, vận tải, vui chơi giải trí và các dịch vụ nghỉ dưỡng tạo việc làm, thu hút đầu tư và thúc đẩy kinh tế địa phương.</p>
+          </article>
+          <article class="economy-card reveal">
+            <div class="big-icon">⚓</div>
+            <h3>Kinh tế biển</h3>
+            <p>Khai thác, nuôi trồng, chế biến thủy sản và các hoạt động hậu cần nghề cá gắn với truyền thống sinh kế của cư dân ven biển.</p>
+          </article>
+          <article class="economy-card reveal">
+            <div class="big-icon">🛒</div>
+            <h3>Thương mại</h3>
+            <p>Chợ truyền thống, trung tâm thương mại, cửa hàng đặc sản và hệ thống bán lẻ phục vụ nhu cầu của người dân lẫn khách du lịch.</p>
+          </article>
+          <article class="economy-card reveal">
+            <div class="big-icon">🧪</div>
+            <h3>Giáo dục – nghiên cứu</h3>
+            <p>Các cơ sở giáo dục, y tế và nghiên cứu khoa học biển góp phần nâng cao chất lượng nguồn nhân lực, hiểu biết khoa học và năng lực chuyên môn.</p>
+          </article>
+        </div>
+        <div class="development-note reveal">
+          <h3>Phát triển đi đôi với bảo tồn</h3>
+          <p>
+            Sự phát triển của du lịch cần gắn với quy hoạch đô thị hợp lý, bảo vệ cảnh quan bờ biển,
+            kiểm soát rác thải, sử dụng tài nguyên bền vững và bảo tồn hệ sinh thái rạn san hô.
+            Một điểm đến hấp dẫn lâu dài không chỉ cần cơ sở hạ tầng tốt mà còn phải giữ được
+            môi trường tự nhiên và bản sắc văn hóa vốn có.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         LỄ HỘI
+         ======================================================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">08 · Sinh hoạt cộng đồng</span>
+          <h2>Lễ hội và sự kiện văn hóa</h2>
+          <p>
+            Lễ hội là dịp cộng đồng tưởng nhớ tiền nhân, gửi gắm mong ước bình an và giới thiệu
+            nét đẹp văn hóa địa phương đến du khách.
+          </p>
+        </div>
+        <div class="festival-grid">
+          <article class="festival-card reveal">
+            <div class="festival-icon">🙏</div>
+            <div><h3>Lễ hội Tháp Bà Pô Nagar</h3><p>Lễ hội gắn với tín ngưỡng thờ nữ thần Pô Nagar, thu hút đông đảo người dân và khách hành hương. Các nghi lễ thể hiện sự giao thoa văn hóa Chăm – Việt và truyền thống thờ Mẫu ở miền Trung.</p></div>
+          </article>
+          <article class="festival-card reveal">
+            <div class="festival-icon">⛵</div>
+            <div><h3>Lễ hội Cầu ngư</h3><p>Lễ hội của cư dân làm nghề biển, thể hiện lòng biết ơn đối với biển cả và ước mong mưa thuận gió hòa, chuyến ra khơi an toàn, đánh bắt thuận lợi. Hát bả trạo là một hình thức diễn xướng dân gian thường gắn với nghi lễ.</p></div>
+          </article>
+          <article class="festival-card reveal">
+            <div class="festival-icon">🌊</div>
+            <div><h3>Festival Biển Nha Trang – Khánh Hòa</h3><p>Các chương trình văn hóa, nghệ thuật, thể thao và quảng bá du lịch từng được tổ chức nhằm tôn vinh giá trị biển đảo, giới thiệu hình ảnh địa phương và kết nối cộng đồng.</p></div>
+          </article>
+          <article class="festival-card reveal">
+            <div class="festival-icon">🕊️</div>
+            <div><h3>Lễ hội và sinh hoạt tín ngưỡng dân gian</h3><p>Các hoạt động tại đình làng, chùa, đền và cơ sở tín ngưỡng góp phần duy trì truyền thống, gắn kết cộng đồng dân cư và bảo tồn những giá trị văn hóa phi vật thể.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         GIAO THÔNG
+         ======================================================= -->
+    <section class="section transport-section" id="giao-thong">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">09 · Kết nối vùng miền</span>
+          <h2>Di chuyển đến và đi lại tại Nha Trang</h2>
+          <p>
+            Nha Trang có khả năng kết nối bằng nhiều loại hình giao thông. Du khách nên kiểm tra
+            giờ chạy, giá vé và tình trạng hoạt động của từng phương tiện trước chuyến đi.
+          </p>
+        </div>
+        <div class="transport-grid">
+          <article class="transport-card reveal">
+            <div class="big-icon">✈️</div>
+            <h3>Đường hàng không</h3>
+            <p>
+              Sân bay quốc tế Cam Ranh là cửa ngõ hàng không chính phục vụ khu vực Nha Trang.
+              Sân bay nằm về phía nam Nha Trang; hành khách có thể tiếp tục di chuyển bằng xe buýt,
+              taxi, xe hợp đồng hoặc phương tiện đưa đón.
+            </p>
+          </article>
+          <article class="transport-card reveal">
+            <div class="big-icon">🚆</div>
+            <h3>Đường sắt</h3>
+            <p>
+              Ga Nha Trang nằm trong khu vực đô thị, là điểm dừng trên tuyến đường sắt Bắc – Nam.
+              Tàu hỏa là lựa chọn phù hợp cho hành trình dài, giúp du khách ngắm cảnh dọc miền Trung.
+            </p>
+          </article>
+          <article class="transport-card reveal">
+            <div class="big-icon">🚌</div>
+            <h3>Đường bộ</h3>
+            <p>
+              Các tuyến quốc lộ và đường cao tốc kết nối Khánh Hòa với những tỉnh thành lân cận.
+              Xe khách, xe buýt, taxi và phương tiện cá nhân giúp việc đi lại trong khu vực thuận tiện.
+            </p>
+          </article>
+        </div>
+        <div class="travel-tips">
+          <div class="tip reveal"><strong>🌞 Chọn thời điểm phù hợp</strong><p>Khoảng mùa khô thường thuận lợi hơn cho hoạt động tắm biển và tham quan đảo. Tuy vậy, hãy xem dự báo thời tiết, gió và tình hình vận hành tour trước khi khởi hành.</p></div>
+          <div class="tip reveal"><strong>🧴 Chuẩn bị khi đi biển</strong><p>Mang theo nước uống, mũ, kính, kem chống nắng và túi đựng rác cá nhân. Không bơi ở khu vực có biển cảnh báo hoặc khi có sóng lớn, dòng chảy nguy hiểm.</p></div>
+          <div class="tip reveal"><strong>💳 Mua sắm và ăn uống</strong><p>Hỏi giá trước khi mua hàng hoặc sử dụng dịch vụ, nhất là với hải sản tính theo cân nặng. Giữ hóa đơn khi cần đối chiếu và ưu tiên cơ sở niêm yết giá rõ ràng.</p></div>
+          <div class="tip reveal"><strong>🤝 Tôn trọng văn hóa địa phương</strong><p>Khi vào đền, chùa và di tích, nên mặc trang phục lịch sự, giữ trật tự, không chạm vào hiện vật và thực hiện hướng dẫn của ban quản lý.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         LỊCH TRÌNH GỢI Ý
+         ======================================================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">10 · Gợi ý khám phá</span>
+          <h2>Lịch trình tham quan Nha Trang trong 3 ngày</h2>
+          <p>
+            Lịch trình tham khảo dành cho người lần đầu đến Nha Trang. Có thể thay đổi thứ tự
+            theo thời tiết, sức khỏe, ngân sách và giờ hoạt động của các điểm tham quan.
+          </p>
+        </div>
+        <div class="itinerary">
+          <article class="day-card reveal">
+            <div class="day-number"><div><strong>01</strong><span>Ngày thứ nhất</span></div></div>
+            <div class="day-content"><h3>Khám phá trung tâm và bờ biển</h3><p>Buổi sáng dạo biển, ngắm bình minh và tham quan khu vực quảng trường ven biển. Buổi trưa thưởng thức bún chả cá hoặc bún sứa. Buổi chiều ghé Tháp Trầm Hương, Nhà thờ Núi hoặc Chùa Long Sơn. Buổi tối đi dạo, thưởng thức hải sản và khám phá không khí phố biển.</p></div>
+          </article>
+          <article class="day-card reveal">
+            <div class="day-number"><div><strong>02</strong><span>Ngày thứ hai</span></div></div>
+            <div class="day-content"><h3>Trải nghiệm biển đảo</h3><p>Dành thời gian cho chuyến tham quan vịnh và đảo như Hòn Mun, Hòn Một, Hòn Tằm hoặc các điểm được đơn vị tổ chức tour khai thác hợp pháp. Hoạt động có thể bao gồm ngắm cảnh, bơi, lặn ngắm san hô ở khu vực được phép. Luôn tuân thủ hướng dẫn an toàn và quy định bảo tồn.</p></div>
+          </article>
+          <article class="day-card reveal">
+            <div class="day-number"><div><strong>03</strong><span>Ngày thứ ba</span></div></div>
+            <div class="day-content"><h3>Tìm hiểu văn hóa và mua đặc sản</h3><p>Buổi sáng tham quan Tháp Bà Pô Nagar và tìm hiểu văn hóa Chăm. Sau đó ghé Viện Hải dương học để khám phá thế giới sinh vật biển nếu còn thời gian. Buổi chiều tham quan chợ Đầm hoặc cửa hàng đặc sản, mua quà và kết thúc chuyến đi.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         DU LỊCH BỀN VỮNG
+         ======================================================= -->
+    <section class="section">
+      <div class="container">
+        <div class="green-box reveal">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#e1fff4;border-color:rgba(255,255,255,.2)">Cùng gìn giữ biển xanh</span>
+            <h2>Du lịch có trách nhiệm – bảo vệ vẻ đẹp Nha Trang</h2>
+          </div>
+          <div>
+            <p>
+              Biển và hệ sinh thái ven bờ là tài sản quý giá của địa phương. Mỗi hành động nhỏ
+              của du khách đều góp phần duy trì môi trường trong lành và bảo vệ cảnh quan cho thế hệ sau.
+            </p>
+            <div class="green-checks">
+              <span>Không xả rác xuống biển</span>
+              <span>Không giẫm đạp hoặc bẻ san hô</span>
+              <span>Hạn chế đồ nhựa dùng một lần</span>
+              <span>Không mua bán sinh vật biển quý hiếm</span>
+              <span>Tuân thủ quy định tại khu bảo tồn</span>
+              <span>Ưu tiên dịch vụ du lịch có trách nhiệm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CÂU HỎI THƯỜNG GẶP
+         ======================================================= -->
+    <section class="section" id="cau-hoi">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">11 · Tìm hiểu thêm</span>
+          <h2>Câu hỏi thường gặp về Nha Trang</h2>
+          <p>Một số thông tin ngắn gọn giúp bạn hiểu rõ hơn về vùng đất biển này.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false"><span>Nha Trang thuộc tỉnh nào?</span><span>＋</span></button>
+            <div class="faq-answer">Nha Trang thuộc tỉnh Khánh Hòa, nằm ở khu vực duyên hải Nam Trung Bộ của Việt Nam. Sau sắp xếp đơn vị hành chính năm 2025, khu vực thành phố Nha Trang trước đây được tổ chức lại thành các phường mới.</div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false"><span>Thời điểm nào thích hợp để du lịch Nha Trang?</span><span>＋</span></button>
+            <div class="faq-answer">Khoảng từ tháng 1 đến tháng 8 thường là mùa khô và thuận lợi hơn cho hoạt động biển đảo. Từ khoảng tháng 9 đến tháng 12 thường có mưa nhiều hơn. Thời tiết từng năm có thể khác nhau nên cần kiểm tra dự báo trước chuyến đi.</div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false"><span>Nha Trang nổi tiếng với những món ăn nào?</span><span>＋</span></button>
+            <div class="faq-answer">Một số món thường được nhắc đến gồm bún chả cá, bún sứa, nem nướng, bánh căn, bánh xèo mực và các món hải sản. Ngoài ra, Khánh Hòa còn có nhiều đặc sản khô và quà tặng địa phương.</div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false"><span>Ngoài tắm biển, có thể tham quan những đâu?</span><span>＋</span></button>
+            <div class="faq-answer">Bạn có thể tham quan Tháp Bà Pô Nagar, Chùa Long Sơn, Nhà thờ Núi, Viện Hải dương học, Chợ Đầm, Tháp Trầm Hương và các đảo trong vịnh Nha Trang. Hãy kiểm tra giờ mở cửa và điều kiện tham quan trước khi đi.</div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false"><span>Nha Trang có ý nghĩa gì đối với Khánh Hòa?</span><span>＋</span></button>
+            <div class="faq-answer">Nha Trang là khu vực có vai trò nổi bật về du lịch, thương mại, dịch vụ, văn hóa, giáo dục và nghiên cứu biển của Khánh Hòa. Đồng thời, nơi đây góp phần quảng bá hình ảnh biển đảo và văn hóa địa phương đến du khách trong nước, quốc tế.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NGUỒN THAM KHẢO -->
+    <section class="section" style="padding-top:20px;padding-bottom:65px">
+      <div class="container">
+        <div class="section-heading reveal" style="margin-bottom:25px">
+          <span class="eyebrow">Tài liệu tham khảo</span>
+          <h2 style="font-size:2rem">Tìm hiểu sâu hơn</h2>
+          <p>Nội dung được biên soạn theo hướng giới thiệu tổng quan. Khi sử dụng cho bài học hoặc báo cáo chính thức, bạn có thể đối chiếu thêm với các nguồn dưới đây.</p>
+        </div>
+        <div style="max-width:850px;margin:0 auto;display:grid;gap:12px">
+          <p class="reveal">• <a class="text-link" href="https://dulich.khanhhoa.gov.vn/gioi-thieu/don-vi-hanh-chinh/gioi-thieu-tong-quan-nha-trang.html" target="_blank" rel="noopener">Cổng thông tin du lịch Khánh Hòa – Giới thiệu tổng quan Nha Trang</a></p>
+          <p class="reveal">• <a class="text-link" href="https://nhatrang.khanhhoa.gov.vn/tin-bai/lich-su-hinh-thanh/lich-su-hinh-thanh-phuong-nha-trang-97" target="_blank" rel="noopener">Cổng thông tin phường Nha Trang – Lịch sử hình thành phường Nha Trang</a></p>
+          <p class="reveal">• <a class="text-link" href="https://vinhnhatrang.net/gioi-thieu/loi-gioi-thieu.html" target="_blank" rel="noopener">Ban Quản lý Vịnh Nha Trang – Lời giới thiệu</a></p>
+          <p class="reveal">• <a class="text-link" href="https://vietnam.travel/place-to-go/south-central-coast-central-highlands/nha-trang/" target="_blank" rel="noopener">Vietnam Tourism – Nha Trang</a></p>
+          <p class="reveal">• <a class="text-link" href="https://svhttdl.khanhhoa.gov.vn/vi/di-tichdi-san-cap-quoc-gia/thap-ba-ponagar" target="_blank" rel="noopener">Sở Văn hóa, Thể thao và Du lịch Khánh Hòa – Tháp Bà Ponagar</a></p>
+          <p class="reveal">• <a class="text-link" href="https://dulichso.khanhhoa.gov.vn/article/thap-ba-po-nagar-77f" target="_blank" rel="noopener">Du lịch số Khánh Hòa – Tháp Bà Pô Nagar</a></p>
+        </div>
+        <p class="muted" style="text-align:center;font-size:.75rem;margin-top:22px">Lưu ý: Ảnh minh họa được tải từ các trang web bên ngoài. Nếu ảnh không hiển thị, hãy kiểm tra kết nối Internet hoặc thay đường dẫn ảnh khác.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CHÂN TRANG
+       ========================================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Nha Trang – Biển xanh vẫy gọi</div>
+          <p>
+            Một trang giới thiệu về vùng đất Nha Trang, Khánh Hòa – nơi hội tụ vẻ đẹp thiên nhiên,
+            chiều sâu văn hóa và nhịp sống năng động của miền duyên hải Nam Trung Bộ.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>KHÁM PHÁ</h3>
+          <ul>
+            <li><a href="#tong-quan">Tổng quan Nha Trang</a></li>
+            <li><a href="#dia-ly">Địa lý và khí hậu</a></li>
+            <li><a href="#lich-su">Lịch sử hình thành</a></li>
+            <li><a href="#van-hoa">Văn hóa địa phương</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>TRẢI NGHIỆM</h3>
+          <ul>
+            <li><a href="#dia-diem">Địa điểm tham quan</a></li>
+            <li><a href="#am-thuc">Ẩm thực đặc sắc</a></li>
+            <li><a href="#kinh-te">Kinh tế địa phương</a></li>
+            <li><a href="#giao-thong">Giao thông và du lịch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© <span id="currentYear"></span> Website giới thiệu Nha Trang, Khánh Hòa.</span>
+        <span>Được thiết kế bằng HTML, CSS và JavaScript thuần.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <script>
+    /* =========================================================
+       JAVASCRIPT: MENU, GIAO DIỆN, HIỆU ỨNG, FAQ VÀ NÚT LÊN ĐẦU
+       ========================================================= */
+
+    // Lấy các phần tử cần thao tác trên trang.
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const themeToggle = document.getElementById("themeToggle");
+    const progressBar = document.getElementById("progressBar");
+    const backTop = document.getElementById("backTop");
+
+    // Mở hoặc đóng menu trên màn hình nhỏ.
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.contains("open");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+    });
+
+    // Tự động đóng menu sau khi người dùng chọn một mục điều hướng.
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Chuyển đổi giữa giao diện sáng và tối.
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+      const darkIsOn = document.body.classList.contains("dark-mode");
+      themeToggle.textContent = darkIsOn ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", darkIsOn ? "Chuyển về giao diện sáng" : "Chuyển sang giao diện tối");
+    });
+
+    // Cập nhật thanh tiến độ và nút lên đầu trang khi cuộn.
+    window.addEventListener("scroll", function () {
+      const scrollTop = window.scrollY;
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = totalHeight > 0 ? (scrollTop / totalHeight) * 100 : 0;
+      progressBar.style.width = percent + "%";
+      backTop.classList.toggle("visible", scrollTop > 500);
+
+      // Đánh dấu mục menu tương ứng với phần nội dung đang xem.
+      const sections = document.querySelectorAll("main section[id]");
+      let currentId = "";
+      sections.forEach(function (section) {
+        if (scrollTop >= section.offsetTop - 160) currentId = section.id;
+      });
+      document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+      });
+    });
+
+    // Nút quay về đầu trang.
+    backTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Hiệu ứng xuất hiện nhẹ khi cuộn đến nội dung.
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal:not(.show)").forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+    // Đóng/mở câu trả lời trong khu vực câu hỏi thường gặp.
+    document.querySelectorAll(".faq-question").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    // Tự động cập nhật năm ở chân trang.
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Nếu trình duyệt không hỗ trợ IntersectionObserver, hiện nội dung luôn.
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (element) {
+        element.classList.add("show");
+      });
+    }
+  </script>
+</body>
+</html>
